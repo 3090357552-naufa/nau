@@ -1,0 +1,1051 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --pink: #e8a9b6;
+    --pink-dark: #b9687a;
+    --pink-light: #fff0f3;
+    --cream: #fffafb;
+    --text: #5b464b;
+    --white: #ffffff;
+
+    --shadow:
+        0 18px 45px rgba(185, 104, 122, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+
+/* POLKADOT BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    opacity: 0.25;
+
+    background-image:
+        radial-gradient(
+            var(--pink) 1.5px,
+            transparent 1.5px
+        );
+
+    background-size: 28px 28px;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: min(1160px, 92%);
+
+    margin: auto;
+
+    padding: 24px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.logo {
+    color: var(--pink-dark);
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+
+    gap: 25px;
+
+    font-size: 0.86rem;
+}
+
+.nav-menu a {
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--pink-dark);
+
+    transition: 0.3s;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.menu-btn {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: var(--pink-dark);
+
+    font-size: 1.6rem;
+
+    cursor: pointer;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255,255,255,0.9),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #fff5f7,
+            #f5d5dc 50%,
+            #ffeef1
+        );
+}
+
+.hero-content {
+    z-index: 2;
+
+    width: min(900px, 90%);
+
+    animation: fadeUp 1s ease;
+}
+
+.eyebrow,
+.section-heading > span,
+.mini {
+    color: var(--pink-dark);
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: "DM Serif Display", serif;
+
+    color: var(--pink-dark);
+
+    font-size: clamp(4rem, 10vw, 8rem);
+
+    line-height: 0.95;
+
+    margin: 18px 0 3px;
+}
+
+.hero h2 {
+    font-family: "DM Serif Display", serif;
+
+    color: #8f5664;
+
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+
+    letter-spacing: 7px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 650px;
+
+    margin: 20px auto 30px;
+}
+
+
+/* BUTTON */
+
+.button {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    border-radius: 999px;
+
+    background: var(--pink-dark);
+
+    color: white;
+
+    box-shadow:
+        0 10px 25px rgba(185,104,122,0.25);
+
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 16px 30px rgba(185,104,122,0.3);
+}
+
+
+/* FLOATING HEART */
+
+.floating {
+    position: absolute;
+
+    color: var(--pink-dark);
+
+    z-index: 2;
+
+    animation:
+        float 4s ease-in-out infinite;
+}
+
+.heart-a {
+    left: 9%;
+    top: 32%;
+
+    font-size: 4rem;
+}
+
+.heart-b {
+    right: 12%;
+    top: 23%;
+
+    font-size: 2.8rem;
+
+    animation-delay: 1s;
+}
+
+.heart-c {
+    left: 18%;
+    bottom: 16%;
+
+    font-size: 2rem;
+
+    animation-delay: 2s;
+}
+
+
+/* ================= SECTION ================= */
+
+.section {
+    width: min(1160px, 92%);
+
+    margin: auto;
+
+    padding: 100px 0;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-family: "DM Serif Display", serif;
+
+    color: var(--pink-dark);
+
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+
+    line-height: 1.1;
+}
+
+.section-heading h2 em {
+    font-style: normal;
+
+    color: #d88c9c;
+}
+
+.section-heading h3 {
+    font-family: "DM Serif Display", serif;
+
+    color: var(--pink-dark);
+
+    font-size: 2rem;
+}
+
+
+/* CARD */
+
+.card,
+.stats-card,
+.vision-card,
+.bio-card,
+.closing-card {
+
+    border:
+        1px solid rgba(232,169,182,0.4);
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,0.88);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ================= CLASS ================= */
+
+.class-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.7fr 0.8fr;
+
+    gap: 24px;
+}
+
+.card {
+    padding: 42px;
+}
+
+.card h3 {
+    font-family: "DM Serif Display", serif;
+
+    color: var(--pink-dark);
+
+    font-size: 2.7rem;
+}
+
+.class-name {
+    font-family: "DM Serif Display", serif;
+
+    color: #8f5664;
+
+    font-size: 1.4rem;
+
+    font-style: italic;
+
+    margin-bottom: 25px;
+}
+
+.info {
+    display: grid;
+
+    grid-template-columns: 150px 1fr;
+
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px dashed #ead4d9;
+}
+
+.info b {
+    color: var(--pink-dark);
+}
+
+
+/* STATISTIK */
+
+.stats-card {
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #b9687a,
+            #d58b9b
+        );
+
+    color: white;
+
+    display: grid;
+
+    grid-template-rows:
+        repeat(3, 1fr);
+}
+
+.stats-card div {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.25);
+}
+
+.stats-card div:last-child {
+    border: none;
+}
+
+.stats-card strong {
+    font-size: 3rem;
+
+    line-height: 1;
+}
+
+.stats-card span {
+    font-size: 0.85rem;
+
+    letter-spacing: 1px;
+}
+
+
+/* ================= SEKOLAH ================= */
+
+.school-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 35px;
+
+    align-items: center;
+}
+
+.photo-frame {
+    position: relative;
+
+    padding: 11px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+    transform: rotate(-1deg);
+
+    transition: 0.4s;
+}
+
+.photo-frame:hover {
+    transform:
+        rotate(0)
+        scale(1.02);
+}
+
+.photo-frame img {
+    width: 100%;
+
+    height: 390px;
+
+    object-fit: cover;
+
+    border-radius: 17px;
+
+    display: block;
+}
+
+.photo-frame span {
+    position: absolute;
+
+    left: 28px;
+    bottom: 24px;
+
+    background: white;
+
+    padding: 7px 15px;
+
+    border-radius: 50px;
+
+    color: var(--pink-dark);
+
+    font-size: 0.78rem;
+}
+
+.school-stats {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin: 25px 0;
+}
+
+.school-stats div {
+    background: var(--pink-light);
+
+    padding: 12px;
+
+    border-radius: 15px;
+}
+
+.school-stats b {
+    display: block;
+
+    color: var(--pink-dark);
+
+    font-size: 1.3rem;
+}
+
+.school-stats small {
+    font-size: 0.78rem;
+}
+
+.principal {
+    border-top:
+        1px dashed #ead4d9;
+
+    padding-top: 15px;
+}
+
+
+/* ================= VISI MISI ================= */
+
+.vision-card {
+    padding: 45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff6f7,
+            #fde4e9
+        );
+}
+
+.quote {
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+
+    font-family:
+        "DM Serif Display",
+        serif;
+
+    font-size: 1.35rem;
+
+    font-style: italic;
+
+    color: #8f5664;
+}
+
+.mission-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 12px;
+
+    margin-top: 35px;
+}
+
+.mission-grid div {
+    background: white;
+
+    padding: 18px 10px;
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.mission-grid span {
+    display: block;
+
+    color: var(--pink-dark);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 2px;
+}
+
+.mission-grid b {
+    font-size: 0.85rem;
+}
+
+
+/* ================= PANCA NILAI ================= */
+
+.values {
+    margin-top: 60px;
+}
+
+.small-heading {
+    margin-bottom: 20px;
+}
+
+.values-list {
+    border:
+        1px solid #ead4d9;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.values-list > div {
+    display: grid;
+
+    grid-template-columns:
+        180px 1fr;
+
+    gap: 20px;
+
+    padding: 18px 22px;
+
+    border-bottom:
+        1px solid #f0dfe3;
+}
+
+.values-list > div:last-child {
+    border: none;
+}
+
+.values-list > div:nth-child(even) {
+    background: #fff5f7;
+}
+
+.values-list b {
+    color: var(--pink-dark);
+}
+
+
+/* ================= BIODATA ================= */
+
+.bio-card {
+    display: grid;
+
+    grid-template-columns:
+        380px 1fr;
+
+    overflow: hidden;
+}
+
+.bio-photo {
+    background: var(--pink-light);
+
+    padding: 22px;
+}
+
+.bio-photo img {
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 510px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+}
+
+.bio-content {
+    padding: 45px;
+}
+
+.bio-content h3 {
+    font-family:
+        "DM Serif Display",
+        serif;
+
+    color: var(--pink-dark);
+
+    font-size: 2.8rem;
+
+    line-height: 1.1;
+
+    margin: 8px 0;
+}
+
+.nickname {
+    color: #8f5664;
+
+    font-style: italic;
+
+    margin-bottom: 25px;
+}
+
+
+/* TABLE */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    text-align: left;
+
+    padding: 9px 8px;
+
+    border-bottom:
+        1px dashed #ead4d9;
+}
+
+th {
+    color: var(--pink-dark);
+
+    width: 36%;
+}
+
+
+/* ================= GALERI ================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.gallery figure {
+    background: white;
+
+    padding: 9px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(185,104,122,0.12);
+
+    transition: 0.35s;
+}
+
+.gallery figure:hover {
+    transform:
+        translateY(-7px)
+        rotate(1deg);
+
+    box-shadow: var(--shadow);
+}
+
+.gallery img {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    display: block;
+}
+
+.gallery figcaption {
+    text-align: center;
+
+    padding: 7px;
+
+    color: var(--pink-dark);
+
+    font-size: 0.75rem;
+}
+
+
+/* ================= PENUTUP ================= */
+
+.closing {
+    width: min(1160px,92%);
+
+    margin: auto;
+
+    padding:
+        20px 0 100px;
+}
+
+.closing-card {
+    text-align: center;
+
+    padding: 70px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8dce2,
+            #fff0f3
+        );
+}
+
+.closing-card > span {
+    font-size: 2rem;
+
+    color: var(--pink-dark);
+}
+
+.closing-card h2 {
+    font-family:
+        "DM Serif Display",
+        serif;
+
+    color: var(--pink-dark);
+
+    font-size: 2.8rem;
+
+    line-height: 1.15;
+
+    margin: 8px 0 15px;
+}
+
+.closing-card p {
+    font-style: italic;
+
+    margin-bottom: 22px;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #8f5664;
+
+    color: white;
+
+    padding: 25px 4%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 0.78rem;
+}
+
+footer a {
+    color: #ffdce3;
+}
+
+
+/* ================= ANIMASI ================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(-8deg);
+    }
+
+    50% {
+        transform:
+            translateY(-15px)
+            rotate(8deg);
+    }
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+
+        position: absolute;
+
+        right: 0;
+        top: 70px;
+
+        background: white;
+
+        padding: 18px 24px;
+
+        border-radius: 18px;
+
+        box-shadow: var(--shadow);
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .class-grid,
+    .school-grid,
+    .bio-card {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-card {
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        grid-template-rows: 1fr;
+
+        min-height: 150px;
+    }
+
+    .stats-card div {
+        border-bottom: none;
+
+        border-right:
+            1px solid
+            rgba(255,255,255,0.25);
+    }
+
+    .stats-card div:last-child {
+        border-right: none;
+    }
+
+    .mission-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .bio-photo img {
+        min-height: 380px;
+    }
+
+}
+
+
+@media (max-width: 560px) {
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero h2 {
+        font-size: 1.25rem;
+
+        letter-spacing: 4px;
+    }
+
+    .heart-a {
+        font-size: 2.5rem;
+
+        left: 4%;
+    }
+
+    .heart-b {
+        font-size: 2rem;
+
+        right: 7%;
+    }
+
+    .heart-c {
+        display: none;
+    }
+
+    .card,
+    .bio-content,
+    .vision-card {
+        padding: 28px 22px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .school-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-list > div {
+        grid-template-columns: 1fr;
+
+        gap: 4px;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    footer {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+  }
